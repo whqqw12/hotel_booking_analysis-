@@ -48,45 +48,46 @@ def average_stay_cost(data):
         total += cost
     return total / len(data)
 
-data = load_data("data/source.csv")
-filtered_data = filter_data(data)
+if __name__ == "__main__":
+    data = load_data("data/source.csv")
+    filtered_data = filter_data(data)
 
-answers = []
+    answers = []
 
-answers.append(f"Количество строк: {len(data)}")
-answers.append(f"Количество бронирований для анализа: {len(filtered_data)}")
-answers.append(f"Средняя суточная стоимость: {average_price(filtered_data):.2f}")
+    answers.append(f"Количество строк: {len(data)}")
+    answers.append(f"Количество бронирований для анализа: {len(filtered_data)}")
+    answers.append(f"Средняя суточная стоимость: {average_price(filtered_data):.2f}")
 
-hotel_prices = average_by_hotel(filtered_data)
-answers.append("Средняя стоимость по типам отелей:")
+    hotel_prices = average_by_hotel(filtered_data)
+    answers.append("Средняя стоимость по типам отелей:")
 
-for hotel in hotel_prices:
-    answers.append(f"{hotel}: {hotel_prices[hotel]:.2f}")
+    for hotel in hotel_prices:
+        answers.append(f"{hotel}: {hotel_prices[hotel]:.2f}")
 
-max_hotel = max(hotel_prices, key=hotel_prices.get)
-answers.append(f"Самый дорогой тип отеля: {max_hotel}")
+    max_hotel = max(hotel_prices, key=hotel_prices.get)
+    answers.append(f"Самый дорогой тип отеля: {max_hotel}")
 
-difference = hotel_prices["City Hotel"] - hotel_prices["Resort Hotel"]
-answers.append(f"Разница в средней стоимости: {difference:.2f}")
-month_prices = average_by_month(filtered_data)
+    difference = hotel_prices["City Hotel"] - hotel_prices["Resort Hotel"]
+    answers.append(f"Разница в средней стоимости: {difference:.2f}")
+    month_prices = average_by_month(filtered_data)
 
-months = [
-    "January", "February", "March", "April",
-    "May", "June", "July", "August",
-    "September", "October", "November", "December"
-]
-answers.append("Средняя стоимость по месяцам:")
+    months = [
+        "January", "February", "March", "April",
+        "May", "June", "July", "August",
+        "September", "October", "November", "December"
+    ]
+    answers.append("Средняя стоимость по месяцам:")
 
-for year in range(2015, 2018):
-    for month in months:
-        period = (year, month)
-        if period in month_prices:
-            answers.append(f"{year} {month}: {month_prices[period]:.2f}")
+    for year in range(2015, 2018):
+        for month in months:
+            period = (year, month)
+            if period in month_prices:
+                answers.append(f"{year} {month}: {month_prices[period]:.2f}")
 
-answers.append(f"Средняя стоимость всего проживания: {average_stay_cost(filtered_data):.2f}")
+    answers.append(f"Средняя стоимость всего проживания: {average_stay_cost(filtered_data):.2f}")
 
-for answer in answers:
-    print(answer)
-with open("result/answers.txt", "w", encoding="utf-8") as file:
     for answer in answers:
-        file.write(answer + "\n")
+        print(answer)
+    with open("result/answers.txt", "w", encoding="utf-8") as file:
+        for answer in answers:
+            file.write(answer + "\n")
