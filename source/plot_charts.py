@@ -31,14 +31,39 @@ ax.grid(True)
 fig.tight_layout()
 fig.savefig("charts/monthly_prices.png")
 hotel_prices = average_by_hotel(filtered_data)
+
 fig, ax = plt.subplots(figsize=(8, 6))
 ax.bar(hotel_prices.keys(), hotel_prices.values())
 ax.set_title("Средняя суточная стоимость по типам отелей")
 ax.set_xlabel("Тип отеля")
-ax.set_ylabel("Средняя стоимость, евро")
+ax.set_ylabel("Средняя стоимость в евро")
 ax.set_ylim(bottom=0)
 ax.grid(axis="y")
 
 fig.tight_layout()
 fig.savefig("charts/hotel_prices.png")
+prices = [float(row["adr"]) for row in filtered_data]
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.hist(prices, bins=30, edgecolor="black")
+ax.set_title("Распределение суточной стоимости проживания")
+ax.set_xlabel("Суточная стоимость в евро")
+ax.set_ylabel("Количество бронирований")
+
+fig.tight_layout()
+fig.savefig("charts/price_histogram.png")
+
+nights = [
+    int(row["stays_in_weekend_nights"]) +
+    int(row["stays_in_week_nights"])
+    for row in filtered_data
+]
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.scatter(nights, prices, alpha=0.2, s=10)
+ax.set_title("Связь продолжительности проживания и суточной стоимости")
+ax.set_xlabel("Количество ночей")
+ax.set_ylabel("Суточная стоимость в евро")
+ax.grid(True)
+
+fig.tight_layout()
+fig.savefig("charts/price_scatter.png")
 plt.show()
